@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thành Viên Tổ 4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#4fd1c5;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071326 0%, #071a2b 60%);color:#e6f0f6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+
+    .container{width:1100px;max-width:95%;}
+
+    .header{display:flex;gap:20px;align-items:center;margin-bottom:26px}
+    .logo{
+      width:92px;height:92px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(79,209,197,0.12);transform:translateY(-10px);opacity:0;animation:logoIn 700ms cubic-bezier(.2,.9,.3,1) forwards 200ms;
+    }
+    @keyframes logoIn{to{transform:none;opacity:1}}
+    .logo h1{margin:0;font-size:28px;line-height:1;color:#022;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35))}
+
+    .title-wrap{flex:1}
+    .title{font-size:26px;margin:0 0 6px 0;font-weight:800;letter-spacing:0.2px;opacity:0;transform:translateY(12px);animation:fadeUp 700ms forwards 350ms}
+    .subtitle{margin:0;color:var(--muted);font-size:14px;opacity:0;transform:translateY(12px);animation:fadeUp 700ms forwards 450ms}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    @media (max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:620px){.grid{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:16px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);transform:translateY(12px);opacity:0;}
+    .card-inner{display:flex;gap:12px;align-items:center}
+    .avatar{width:68px;height:68px;border-radius:12px;flex-shrink:0;background:linear-gradient(180deg,#fff0 10%,rgba(255,255,255,0.03));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:var(--accent);border:1px solid rgba(255,255,255,0.03)}
+    .info{flex:1}
+    .name{font-weight:700;margin:0 0 6px 0;font-size:16px}
+    .meta{font-size:13px;color:var(--muted);margin:0}
+
+    .card:hover{transform:translateY(-6px) scale(1.01);transition:transform 350ms cubic-bezier(.2,.9,.3,1)}
+
+    /* Staggered appear */
+    .card[data-order="1"]{animation:cardIn 600ms ease-out forwards 500ms}
+    .card[data-order="2"]{animation:cardIn 600ms ease-out forwards 580ms}
+    .card[data-order="3"]{animation:cardIn 600ms ease-out forwards 660ms}
+    .card[data-order="4"]{animation:cardIn 600ms ease-out forwards 740ms}
+    .card[data-order="5"]{animation:cardIn 600ms ease-out forwards 820ms}
+    .card[data-order="6"]{animation:cardIn 600ms ease-out forwards 900ms}
+    .card[data-order="7"]{animation:cardIn 600ms ease-out forwards 980ms}
+    .card[data-order="8"]{animation:cardIn 600ms ease-out forwards 1060ms}
+    .card[data-order="9"]{animation:cardIn 600ms ease-out forwards 1140ms}
+    .card[data-order="10"]{animation:cardIn 600ms ease-out forwards 1220ms}
+    @keyframes cardIn{to{transform:none;opacity:1}}
+
+    .footer{margin-top:20px;color:var(--muted);font-size:13px;text-align:right}
+
+    .controls{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer;font-size:13px}
+    .btn--accent{border-color:rgba(79,209,197,0.25);color:var(--accent)}
+
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="header">
+      <div class="logo" aria-hidden="true"><h1>T4</h1></div>
+      <div class="title-wrap">
+        <h2 class="title">Giới thiệu Thành viên - Tổ 4</h2>
+        <p class="subtitle">Danh sách thành viên, năm sinh và quê quán.</p>
+      </div>
+    </div>
+
+    <div class="grid" id="cards">
+      <article class="card" data-order="1"><div class="card-inner"><div class="avatar">NTL</div><div class="info"><h3 class="name">Nguyễn Thành Long</h3><p class="meta">06/01/2008 • Tống Long - Nam An - Phụ - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="2"><div class="card-inner"><div class="avatar">MTT</div><div class="info"><h3 class="name">Nguyễn Thị Mai Trang</h3><p class="meta">13/03/2008 • Xuân Cầu - Nam An - Phụ - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="3"><div class="card-inner"><div class="avatar">PĐT</div><div class="info"><h3 class="name">Phạm Đức Thành</h3><p class="meta">03/01/2008 • Châu Bộ - Trần Liễu - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="4"><div class="card-inner"><div class="avatar">NMC</div><div class="info"><h3 class="name">Ngô Minh Công</h3><p class="meta">20/06/2008 • Xạ Sơn - Nam An Phụ - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="5"><div class="card-inner"><div class="avatar">ĐVH</div><div class="info"><h3 class="name">Đào Văn Hiếu</h3><p class="meta">02/01/2008 • Bến Thôn - Nam An Phụ - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="6"><div class="card-inner"><div class="avatar">NGN</div><div class="info"><h3 class="name">Ninh Giang Nam</h3><p class="meta">19/07/2008 • Ninh Xá - Bắc An Ph - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="7"><div class="card-inner"><div class="avatar">NMM</div><div class="info"><h3 class="name">Nguyễn Ngọc Mai</h3><p class="meta">05/09/2008 • Tống Long - Nam An Phụ - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="8"><div class="card-inner"><div class="avatar">TTH</div><div class="info"><h3 class="name">Trịnh Thế Huy</h3><p class="meta">07/11/2008 • Ninh Xá - Bắc An Phụ - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="9"><div class="card-inner"><div class="avatar">NHN</div><div class="info"><h3 class="name">Nguyển Hải Ninh</h3><p class="meta">09/05/2008 • Xạ Sơn - Nam An Phụ - Hải Phòng</p></div></div></article>
+      <article class="card" data-order="10"><div class="card-inner"><div class="avatar">NTH</div><div class="info"><h3 class="name">Nguyễn Thị Thu Hiền</h3><p class="meta">07/02/2008 • Bến Thôn - Nam An Phụ - Hải Phòng</p></div></div></article>
+    </div>
+    <div class="footer">Thành Viên Tổ 4</div>
+  </div>
+  <video width="500" heigh="250" controls>
+      <source src="kn.mp4">
+  </video>
+  <audio> 
+    <source src="kn.mp4">
+  </audio>  
+</body>
+</html>
